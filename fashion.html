@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترند | متجر ملابس عصرية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fafafa;
+            color: #222;
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        /* نافبار */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #111;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #111;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cart-icon {
+            position: relative;
+            color: #111;
+            font-size: 1.3rem;
+            text-decoration: none;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            left: -10px;
+            background-color: #e63946;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        .btn-search {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: #444;
+            cursor: pointer;
+        }
+
+        /* هيرو */
+        .hero {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80') center/cover no-repeat;
+            color: #ffffff;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-discount {
+            display: inline-block;
+            background-color: #e63946;
+            color: #ffffff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: #ffffff;
+            color: #111;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: #ffffff;
+            color: #111;
+        }
+
+        /* عنوان القسم */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #111;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+        }
+
+        /* شبكة المنتجات */
+        .products {
+            padding: 5rem 2rem;
+            background-color: #fafafa;
+        }
+
+        .products-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #111;
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .product-info {
+            padding: 1.25rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-current {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .price-old {
+            font-size: 0.95rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .btn-add {
+            width: 100%;
+            background-color: #111;
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #333;
+        }
+
+        /* الأكثر مبيعاً */
+        .bestsellers {
+            padding: 5rem 2rem;
+            background-color: #ffffff;
+        }
+
+        .bestsellers-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .bestsellers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .bestseller-card {
+            position: relative;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 320px;
+        }
+
+        .bestseller-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .bestseller-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .bestseller-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+            color: #ffffff;
+        }
+
+        .bestseller-overlay h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .bestseller-overlay p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* فوتر */
+        .footer {
+            background-color: #111;
+            color: #ffffff;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: 2.5rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            color: #ffffff;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: #ffffff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #222;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #e63946;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .payment-methods i {
+            font-size: 2rem;
+            color: #aaa;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* responsive */
+        @media (max-width: 1024px) {
+            .products-grid,
+            .bestsellers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .products-grid,
+            .bestsellers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .navbar-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نافبار -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">TRND</a>
+            <ul class="nav-links">
+                <li><a href="#products">جديد</a></li>
+                <li><a href="#products">نسائي</a></li>
+                <li><a href="#products">رجالي</a></li>
+                <li><a href="#products">تخفيضات</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <a href="#" class="cart-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هيرو -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-discount">خصم 50% على المجموعة الجديدة</span>
+            <h1>أزياء عصرية<br>لأسلوبك الفريد</h1>
+            <p>اكتشف أحدث صيحات الموضة. ملابس عالية الجودة بأسعار مميزة، مع شحن مجاني على الطلبات فوق ١٠٠٠ جنيه.</p>
+            <div class="hero-actions">
+                <a href="#products" class="btn-primary">تسوق الآن</a>
+                <a href="#products" class="btn-outline">عرض التخفيضات</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- شبكة المنتجات -->
+    <section class="products" id="products">
+        <div class="products-container">
+            <h2 class="section-title">المنتجات</h2>
+            <p class="section-subtitle">أحدث صيحاتنا المختارة</p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" alt="تيشيرت أبيض">
+                        <span class="product-badge">جديد</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">تيشيرت قطني أبيض</h3>
+                        <div class="product-price">
+                            <span class="price-current">$29</span>
+                            <span class="price-old">$45</span>
+                        </div>
+                        <button class="btn-add">أضف إلى السلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80" alt="جينز">
+                        <span class="product-badge">-30%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">جينز slim fit</h3>
+                        <div class="product-price">
+                            <span class="price-current">$59</span>
+                            <span class="price-old">$85</span>
+                        </div>
+                        <button class="btn-add">أضف إلى السلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="جاكيت">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">جاكيت جلد بني</h3>
+                        <div class="product-price">
+                            <span class="price-current">$129</span>
+                        </div>
+                        <button class="btn-add">أضف إلى السلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" alt="فستان">
+                        <span class="product-badge">جديد</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">فستان صيفي ملون</h3>
+                        <div class="product-price">
+                            <span class="price-current">$75</span>
+                            <span class="price-old">$99</span>
+                        </div>
+                        <button class="btn-add">أضف إلى السلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80" alt="حذاء">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">حذاء رياضي أبيض</h3>
+                        <div class="product-price">
+                            <span class="price-current">$89</span>
+                        </div>
+                        <button class="btn-add">أضف إلى السلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=600&q=80" alt="سويتر">
+                        <span class="product-badge">-20%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">سويتر صوف رمادي</h3>
+                        <div class="product-price">
+                            <span class="price-current">$65</span>
+                            <span class="price-old">$80</span>
+                        </div>
+                        <button class="btn-add">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأكثر مبيعاً -->
+    <section class="bestsellers">
+        <div class="bestsellers-container">
+            <h2 class="section-title">الأكثر مبيعاً</h2>
+            <p class="section-subtitle">المنتجات المفضلة لدى عملائنا</p>
+            <div class="bestsellers-grid">
+                <div class="bestseller-card">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="الأكثر مبيعاً 1">
+                    <div class="bestseller-overlay">
+                        <h3>فساتين صيفية</h3>
+                        <p>تخفيضات تصل إلى 40%</p>
+                    </div>
+                </div>
+                <div class="bestseller-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80" alt="الأكثر مبيعاً 2">
+                    <div class="bestseller-overlay">
+                        <h3>أزياء رياضية</h3>
+                        <p>راحة وأناقة معاً</p>
+                    </div>
+                </div>
+                <div class="bestseller-card">
+                    <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=800&q=80" alt="الأكثر مبيعاً 3">
+                    <div class="bestseller-overlay">
+                        <h3>إكسسوارات</h3>
+                        <p>لمسة أخيرة مثالية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ترند</h3>
+                <p>متجر ملابس عصرية. أزياء عالية الجودة بأسعار مميزة.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Snapchat"><i class="fa-brands fa-snapchat"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="#">جديد</a>
+                <a href="#">نسائي</a>
+                <a href="#">رجالي</a>
+                <a href="#">تخفيضات</a>
+            </div>
+            <div class="footer-section">
+                <h3>خدمة العملاء</h3>
+                <a href="#">تتبع الطلب</a>
+                <a href="#">الإرجاع والاستبدال</a>
+                <a href="#">أسئلة شائعة</a>
+                <a href="#">اتصل بنا</a>
+            </div>
+            <div class="footer-section">
+                <h3>طرق الدفع</h3>
+                <p>نقبل جميع بطاقات الائتمان</p>
+                <div class="payment-methods">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-brands fa-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ترند. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+</body>
+</html>
