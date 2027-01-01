@@ -523,6 +523,16 @@
         const bookingForm = document.getElementById('bookingForm');
         const bookingMsg = document.getElementById('bookingMsg');
 
+        // عنوان استقبال الحجوزات — الحجز بيتبعت على إيميل العيادة
+        // لو عملت فورم جديد على Formspree، غيّر اللينك ده بس
+        const FORM_ENDPOINT = 'https://formspree.io/f/xqpbjopq';
+
+        const SERVICE_NAMES = {
+            exam: 'كشف أسنان',
+            cleaning: 'تنظيف أسنان',
+            braces: 'تقويم'
+        };
+
         bookingForm.addEventListener('submit', async function (e) {
             e.preventDefault();
             const submitBtn = bookingForm.querySelector('button[type="submit"]');
@@ -531,23 +541,35 @@
             submitBtn.textContent = '...جاري الإرسال';
             bookingMsg.style.display = 'none';
 
+            const serviceCode = document.getElementById('service').value;
             const payload = {
-                name: document.getElementById('name').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
-                service: document.getElementById('service').value,
-                date: document.getElementById('date').value
+                'الاسم': document.getElementById('name').value.trim(),
+                'التليفون': document.getElementById('phone').value.trim(),
+                'الخدمة': SERVICE_NAMES[serviceCode] || serviceCode,
+                'التاريخ': document.getElementById('date').value,
+                '_subject': 'حجز جديد — عيادة النور'
             };
 
             try {
-                const response = await fetch('/api/bookings', {
+                const response = await fetch(FORM_ENDPOINT, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
                     body: JSON.stringify(payload)
                 });
-                const data = await response.json().catch(() => ({}));
+                const data = await response.json().catch(function () { return {}; });
 
-                if (!response.ok) {
-                    const msg = (data.errors && data.errors.join('، ')) || data.error || 'حدث خطأ، حاول مرة أخرى.';
+                if (!response.ok || data.ok === false) {
+                    let msg = 'حدث خطأ، حاول مرة أخرى.';
+                    if (Array.isArray(data.errors) && data.errors.length) {
+                        msg = data.errors.map(function (err) {
+                            return (err && err.message) ? err.message : String(err);
+                        }).join('، ');
+                    } else if (data.error) {
+                        msg = data.error;
+                    }
                     bookingMsg.textContent = msg;
                     bookingMsg.style.backgroundColor = '#fde2e2';
                     bookingMsg.style.color = '#c0392b';
@@ -561,7 +583,7 @@
                 bookingMsg.style.display = 'block';
                 bookingForm.reset();
             } catch (err) {
-                bookingMsg.textContent = 'تعذّر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.';
+                bookingMsg.textContent = 'تعذّر إرسال الحجز. تحقق من اتصالك بالإنترنت وحاول تاني.';
                 bookingMsg.style.backgroundColor = '#fde2e2';
                 bookingMsg.style.color = '#c0392b';
                 bookingMsg.style.display = 'block';
