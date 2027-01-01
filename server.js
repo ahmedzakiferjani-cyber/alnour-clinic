@@ -200,6 +200,10 @@ const server = http.createServer((req, res) => {
     return sendText(res, 400, 'Bad Request');
   }
 
+  if (pathname === '/health') {
+    return sendJson(res, 200, { status: 'ok' });
+  }
+
   if (pathname.startsWith('/api/')) {
     handleApi(req, res, pathname).catch(() => sendJson(res, 500, { error: 'خطأ داخلي' }));
     return;

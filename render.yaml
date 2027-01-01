@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: alnour-clinic-and-trnd
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: NODE_VERSION
+        value: 20
