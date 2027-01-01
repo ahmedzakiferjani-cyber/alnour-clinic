@@ -1,0 +1,50 @@
+[
+  {
+    "id": "p1",
+    "name": "تيشيرت قطني أبيض",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+    "price": 29,
+    "oldPrice": 45,
+    "badge": "جديد"
+  },
+  {
+    "id": "p2",
+    "name": "جينز slim fit",
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80",
+    "price": 59,
+    "oldPrice": 85,
+    "badge": "-30%"
+  },
+  {
+    "id": "p3",
+    "name": "جاكيت جلد بني",
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80",
+    "price": 129,
+    "oldPrice": null,
+    "badge": null
+  },
+  {
+    "id": "p4",
+    "name": "فستان صيفي ملون",
+    "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80",
+    "price": 75,
+    "oldPrice": 99,
+    "badge": "جديد"
+  },
+  {
+    "id": "p5",
+    "name": "حذاء رياضي أبيض",
+    "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80",
+    "price": 89,
+    "oldPrice": null,
+    "badge": null
+  },
+  {
+    "id": "p6",
+    "name": "سويتر صوف رمادي",
+    "image": "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=600&q=80",
+    "price": 65,
+    "oldPrice": 80,
+    "badge": "-20%"
+  }
+]

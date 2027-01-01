@@ -517,92 +517,73 @@
         <div class="products-container">
             <h2 class="section-title">المنتجات</h2>
             <p class="section-subtitle">أحدث صيحاتنا المختارة</p>
-            <div class="products-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" alt="تيشيرت أبيض">
-                        <span class="product-badge">جديد</span>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-name">تيشيرت قطني أبيض</h3>
-                        <div class="product-price">
-                            <span class="price-current">$29</span>
-                            <span class="price-old">$45</span>
-                        </div>
-                        <button class="btn-add">أضف إلى السلة</button>
-                    </div>
-                </div>
+            <div class="products-grid" id="productsGrid">
+                <div class="product-card" style="grid-column:1/-1;text-align:center;padding:2rem;color:#777;">جاري تحميل المنتجات…</div>
+            </div>
+        </div>
+    </section>
 
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80" alt="جينز">
-                        <span class="product-badge">-30%</span>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-name">جينز slim fit</h3>
-                        <div class="product-price">
-                            <span class="price-current">$59</span>
-                            <span class="price-old">$85</span>
-                        </div>
-                        <button class="btn-add">أضف إلى السلة</button>
-                    </div>
-                </div>
+    <script>
+        (function () {
+            const grid = document.getElementById('productsGrid');
+            const fmt = (n) => '$' + n;
 
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="جاكيت">
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-name">جاكيت جلد بني</h3>
-                        <div class="product-price">
-                            <span class="price-current">$129</span>
-                        </div>
-                        <button class="btn-add">أضف إلى السلة</button>
-                    </div>
-                </div>
+            function escapeHtml(value) {
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
 
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" alt="فستان">
-                        <span class="product-badge">جديد</span>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-name">فستان صيفي ملون</h3>
-                        <div class="product-price">
-                            <span class="price-current">$75</span>
-                            <span class="price-old">$99</span>
+            function renderProduct(p) {
+                const badge = p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : '';
+                const oldPrice = p.oldPrice ? `<span class="price-old">${fmt(p.oldPrice)}</span>` : '';
+                return `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">
+                            ${badge}
                         </div>
-                        <button class="btn-add">أضف إلى السلة</button>
-                    </div>
-                </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${escapeHtml(p.name)}</h3>
+                            <div class="product-price">
+                                <span class="price-current">${fmt(p.price)}</span>
+                                ${oldPrice}
+                            </div>
+                            <button class="btn-add" data-id="${escapeHtml(p.id)}">أضف إلى السلة</button>
+                        </div>
+                    </div>`;
+            }
 
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80" alt="حذاء">
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-name">حذاء رياضي أبيض</h3>
-                        <div class="product-price">
-                            <span class="price-current">$89</span>
-                        </div>
-                        <button class="btn-add">أضف إلى السلة</button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=600&q=80" alt="سويتر">
-                        <span class="product-badge">-20%</span>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-name">سويتر صوف رمادي</h3>
-                        <div class="product-price">
-                            <span class="price-current">$65</span>
-                            <span class="price-old">$80</span>
-                        </div>
-                        <button class="btn-add">أضف إلى السلة</button>
-                    </div>
-                </div>
+            fetch('/api/products')
+                .then((r) => {
+                    if (!r.ok) throw new Error('bad response');
+                    return r.json();
+                })
+                .then((products) => {
+                    if (!Array.isArray(products) || products.length === 0) {
+                        grid.innerHTML = '<div class="product-card" style="grid-column:1/-1;text-align:center;padding:2rem;color:#777;">لا توجد منتجات حاليًا</div>';
+                        return;
+                    }
+                    grid.innerHTML = products.map(renderProduct).join('');
+                    grid.querySelectorAll('.btn-add').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            btn.textContent = 'تمت الإضافة ✓';
+                            btn.disabled = true;
+                            setTimeout(() => {
+                                btn.textContent = 'أضف إلى السلة';
+                                btn.disabled = false;
+                            }, 1500);
+                        });
+                    });
+                })
+                .catch(() => {
+                    grid.innerHTML = '<div class="product-card" style="grid-column:1/-1;text-align:center;padding:2rem;color:#c0392b;">تعذّر تحميل المنتجات</div>';
+                });
+        })();
+    </script>
             </div>
         </div>
     </section>

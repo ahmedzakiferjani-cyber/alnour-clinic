@@ -523,11 +523,52 @@
         const bookingForm = document.getElementById('bookingForm');
         const bookingMsg = document.getElementById('bookingMsg');
 
-        bookingForm.addEventListener('submit', function (e) {
+        bookingForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-            bookingMsg.textContent = 'تم إرسال طلب الحجز بنجاح! سنتواصل معك قريبًا لتأكيد الموعد.';
-            bookingMsg.style.display = 'block';
-            bookingForm.reset();
+            const submitBtn = bookingForm.querySelector('button[type="submit"]');
+            const originalLabel = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = '...جاري الإرسال';
+            bookingMsg.style.display = 'none';
+
+            const payload = {
+                name: document.getElementById('name').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value
+            };
+
+            try {
+                const response = await fetch('/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    const msg = (data.errors && data.errors.join('، ')) || data.error || 'حدث خطأ، حاول مرة أخرى.';
+                    bookingMsg.textContent = msg;
+                    bookingMsg.style.backgroundColor = '#fde2e2';
+                    bookingMsg.style.color = '#c0392b';
+                    bookingMsg.style.display = 'block';
+                    return;
+                }
+
+                bookingMsg.textContent = 'تم إرسال طلب الحجز بنجاح! سنتواصل معك قريبًا لتأكيد الموعد.';
+                bookingMsg.style.backgroundColor = '#e7f3ff';
+                bookingMsg.style.color = '#1a5fb4';
+                bookingMsg.style.display = 'block';
+                bookingForm.reset();
+            } catch (err) {
+                bookingMsg.textContent = 'تعذّر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.';
+                bookingMsg.style.backgroundColor = '#fde2e2';
+                bookingMsg.style.color = '#c0392b';
+                bookingMsg.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+            }
         });
     </script>
 

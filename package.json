@@ -1,0 +1,14 @@
+{
+  "name": "alnour-clinic-and-trnd",
+  "version": "1.0.0",
+  "description": "Static site + backend for Al Nour dental clinic and TRND fashion shop",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
